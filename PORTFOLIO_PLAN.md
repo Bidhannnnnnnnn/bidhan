@@ -62,7 +62,7 @@ bob.ns.cloudflare.com
 - [ ] Run it locally: `npm run dev` → open http://localhost:4321
 - [ ] Make the MVP pages (see section 3)
 - [x] `git init`
-- [ ] Create a GitHub repo, commit, push
+- [x] Create a GitHub repo, commit, push → https://github.com/Bidhannnnnnnnn/bidhan
 
 ### Phase C — Deploy
 
