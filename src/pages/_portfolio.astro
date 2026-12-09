@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout>
+  <header class="wrap hero">
+    <h1>{site.name}</h1>
+    <p class="tagline">{site.tagline}</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="about">
+      <h2>About</h2>
+      {site.about.map((para) => <p>{para}</p>)}
+      <ul class="skills">{site.skills.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard {...p.data} />)}
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience &amp; education</h2>
+      <ol class="timeline">
+        {site.experience.map((e) => (
+          <li><span class="when">{e.when}</span><span><strong>{e.what}</strong> · {e.where}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>The best way to reach me is email: <a href={`mailto:${site.links.email}`}>{site.links.email}</a></p>
+      <p class="social">
+        <a href={site.links.github} target="_blank" rel="noopener">GitHub</a>
+        <a href={site.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        {site.resume && <a href={site.resume}>Resume (PDF)</a>}
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap">© {new Date().getFullYear()} {site.name}</footer>
+</BaseLayout>
+
+<style>
+  .hero { padding: 5rem 1.25rem 3rem; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+  .tagline { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.75rem; max-width: 34rem; }
+  nav, .social { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skills li { border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.6rem; font-size: 0.9rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.4rem 0; }
+  .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  @media (max-width: 30rem) { .timeline li { grid-template-columns: 1fr; gap: 0; } }
+  footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+</style>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string; summary: string; tech: string[]; link?: string; repo?: string;
+}
+const { title, summary, tech, link, repo } = Astro.props;
+---
+<article class="card">
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {tech.length > 0 && <ul class="tech">{tech.map((t) => <li>{t}</li>)}</ul>}
+  <div class="links">
+    {link && <a href={link} target="_blank" rel="noopener">Live ↗</a>}
+    {repo && <a href={repo} target="_blank" rel="noopener">Code ↗</a>}
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 1.25rem 1.35rem;
+  }
+  h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+  p { margin: 0 0 0.75rem; color: var(--muted); }
+  .tech { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech li { font-size: 0.78rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
+  .links { display: flex; gap: 1rem; font-size: 0.95rem; }
+</style>
