@@ -9,8 +9,8 @@ A living plan for my personal portfolio site. Update the checkboxes as things ge
 | Item | Status |
 |---|---|
 | Domain | `bidhansapkota.com.np`, registered via register.com.np (Mercantile) |
-| Nameservers on record | `ns1.cloudflare.com` / `ns2.cloudflare.com` ⚠️ **generic, not my account's pair (domain doesn't resolve yet)** |
-| DNS / hosting | Not set up yet |
+| Nameservers on record | Change to my account's Cloudflare nameservers submitted at register.com.np, **waiting for approval** |
+| DNS / hosting | Cloudflare Worker `bidhan`, live at https://bidhan.bidhan3474.workers.dev; custom domain attached |
 | Site code | Live homepage = **coming-soon page** (`src/pages/index.astro`). Full portfolio is hidden in `src/pages/_portfolio.astro`. To launch: delete `index.astro`, rename `_portfolio.astro` → `index.astro` |
 
 ### ⚠️ Fix the nameservers first
@@ -50,8 +50,8 @@ bob.ns.cloudflare.com
 - [ ] Create a free account at https://dash.cloudflare.com
 - [ ] **Add a site** → enter `bidhansapkota.com.np` → choose the **Free** plan
 - [ ] Cloudflare shows **your two nameservers** (`something.ns.cloudflare.com`). Copy them exactly.
-- [ ] Log in at https://register.com.np and open the domain → **Update DNS / nameservers**
-- [ ] Replace `ns1.cloudfare.com` / `ns2.cloudfare.com` with the two Cloudflare ones and submit
+- [x] Log in at https://register.com.np and open the domain → **Update DNS / nameservers**
+- [x] Replace `ns1.cloudfare.com` / `ns2.cloudfare.com` with the two Cloudflare ones and submit
 - [ ] Wait for approval. `.np` changes are reviewed by hand, so this can take a few hours to a couple of days. Cloudflare emails you when the domain is **Active**.
 - [ ] Check from a terminal: `dig NS bidhansapkota.com.np +short` should show the Cloudflare names
 
@@ -66,12 +66,12 @@ bob.ns.cloudflare.com
 
 ### Phase C — Deploy
 
-- [ ] Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → choose the repo
+- [x] Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → choose the repo
 - [ ] Build settings: framework preset **Astro**, build command `npm run build`, output dir `dist`
-- [ ] After the first deploy you get a `*.pages.dev` URL. Check it works there first.
-- [ ] Pages project → **Custom domains** → add `bidhansapkota.com.np` and `www.bidhansapkota.com.np`
+- [x] After the first deploy you get a `*.pages.dev` URL. Check it works there first.
+- [x] Pages project → **Custom domains** → add `bidhansapkota.com.np` and `www.bidhansapkota.com.np`
 - [ ] Redirect `www` → root (or the other way round) so there's one canonical URL
-- [ ] From now on, every `git push` deploys automatically 🎉
+- [x] From now on, every `git push` deploys automatically 🎉
 
 ---
 
@@ -174,3 +174,4 @@ Move items up into a "Doing" list when you start them.
 | 2026-12-09 | Created this plan |
 | 2026-12-09 | Astro project scaffolded; starter one-pager with placeholder content |
 | 2026-12-09 | Homepage switched to a coming-soon page; portfolio parked in `_portfolio.astro` |
+| 2026-12-09 | Deployed to Cloudflare (Worker); nameserver change submitted, awaiting .np approval |
