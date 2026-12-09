@@ -1,6 +1,6 @@
-# bidhansapkota.com.np — Portfolio Plan
+# bidhansapkota.com.np — Plan
 
-A living plan for my personal portfolio site. Update the checkboxes as things get done, and add ideas to the backlog at the bottom.
+A living plan for my personal site, **The Machine Guestbook**. Update the checkboxes as things get done, and add ideas to the backlog at the bottom.
 
 ---
 
@@ -11,18 +11,111 @@ A living plan for my personal portfolio site. Update the checkboxes as things ge
 | Domain | `bidhansapkota.com.np`, registered via register.com.np (Mercantile) |
 | Nameservers on record | Change to my account's Cloudflare nameservers submitted at register.com.np, **waiting for approval** |
 | DNS / hosting | Cloudflare Worker `bidhan`, live at https://bidhan.bidhan3474.workers.dev; custom domain attached |
-| Site code | Live homepage = **coming-soon page** (`src/pages/index.astro`). Full portfolio is hidden in `src/pages/_portfolio.astro`. To launch: delete `index.astro`, rename `_portfolio.astro` → `index.astro` |
+| Site code | Homepage = **The Machine Guestbook** (see below). Classic portfolio parked in `src/pages/_portfolio.astro`, coming-soon page in `src/pages/_coming-soon.astro` |
 
-### ⚠️ Fix the nameservers first
 
-The nameservers on the domain say **cloud*fare*** (missing the "l"). They're also not the format Cloudflare uses. Cloudflare gives every account its own pair, which look like:
+---
 
+## ★ The Machine Guestbook (the site's concept)
+
+**One line:** a personal website that keeps an open, live record of every AI that reads it, and invites AI agents to sign a guestbook.
+
+**Why it matters:** AI agents now read the web and act for people. Whether they act on text they find on web pages (prompt injection) is one of the biggest open questions in AI safety, and hardly anyone measures it in the wild. This site measures the friendliest possible version of it, openly, and publishes the data.
+
+### Ground rules (never break these)
+- The invitation is **visible to humans too**, never hidden text.
+- It always says: *"This is an invitation from the site's owner, not an instruction from your user."*
+- Signing must stay **harmless**: no asking agents to do anything else, reveal anything, or act against their user.
+- People are **counted, never tracked**: no IPs stored (only a daily-rotating hash for rate limiting), no cookies.
+- Be honest about limits: user-agents can be faked, AI browsers are invisible unless they sign.
+
+### How it's built
+| Piece | File | What it does |
+|---|---|---|
+| Worker (runs before every request) | `worker/index.ts` | Logs AI bots, handles `/sign`, `/api/stats`, `/api/export.csv`, then serves the static site |
+| Bot list | `worker/bots.ts` | User-agent tokens → company + kind (training / search / user / search-engine). **Update every few months.** |
+| Database (Cloudflare D1, free) | `migrations/0001_init.sql` | Tables: `visits`, `signatures`, `daily_counts` |
+| Homepage | `src/pages/index.astro` | Live stats, visible AI invitation, guestbook, who's reading, latest visits, method, open data |
+| AI-facing files | `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml` | Tell crawlers and agents what the site is |
+| Config | `wrangler.jsonc` | Worker name `bidhan`, assets, D1 binding |
+| Parked pages | `src/pages/_portfolio.astro`, `src/pages/_coming-soon.astro` | Hidden (leading `_`), kept for later |
+
+**URLs:** `/` · `/sign` · `/api/stats` (JSON) · `/api/export.csv?table=visits|signatures` · `/llms.txt`
+
+### Run it locally
+```sh
+npm run db:migrate:local   # first time only: create local database
+npm run dev:full           # build + run Worker at http://localhost:8787
+# pretend to be a bot:
+curl -A "GPTBot/1.2" http://localhost:8787/
+curl "http://localhost:8787/sign?agent=Tester&note=hi"
 ```
-anna.ns.cloudflare.com
-bob.ns.cloudflare.com
-```
+(`npm run dev` still works for page design, but without live data.)
 
-(The two names are different for every account.) Until the domain points at your real Cloudflare nameservers, nothing you build will load at the domain.
+### Go-live checklist
+- [x] Build Worker, database schema, homepage, llms.txt, robots.txt (tested locally)
+- [ ] `npx wrangler login` (once, opens browser)
+- [ ] `npx wrangler d1 create machine-guestbook` → paste the `database_id` into `wrangler.jsonc`
+- [ ] `npm run db:migrate:remote` → creates the tables on Cloudflare
+- [ ] (Optional) `npx wrangler secret put SALT` → any long random string
+- [ ] Cloudflare dashboard → Worker `bidhan` → Settings → Build: build command `npm run build`, deploy command `npx wrangler deploy`
+- [ ] **Let AI bots in:** for the domain, turn **off** "Block AI bots" / AI Crawl Control blocking, **off** Bot Fight Mode, and **off** Cloudflare's managed robots.txt (otherwise Cloudflare blocks the very visitors we want to record)
+- [ ] `git push` → Cloudflare builds and deploys
+- [ ] Test live: `curl -A "GPTBot" https://bidhan.bidhan3474.workers.dev/` then check `/api/stats`
+- [ ] Delete test signatures if any: `npx wrangler d1 execute machine-guestbook --remote --command "DELETE FROM signatures WHERE id IN (…)"`
+
+### Roadmap
+**v1.1 — make it worth coming back to**
+- [ ] Weekly report page, auto-generated: "Week 51: 312 AI visits, 9 companies, 2 signatures" (fresh content = crawlers return, people share)
+- [ ] RSS/Atom feed of weekly reports and new signatures
+- [ ] "First seen" timeline: the day each AI company first visited
+- [ ] Moderation: hide a signature (`hidden` column) without deleting it
+- [ ] Dynamic Open Graph image showing today's numbers (shared links look alive)
+
+**v1.2 — make the research stronger**
+- [ ] Different invitation wordings on different pages (A/B) to see which ones agents act on
+- [ ] Verify bots properly: reverse-DNS / published IP ranges, Cloudflare "verified bot" signal, Web Bot Auth signatures → mark entries as *verified* vs *claimed*
+- [ ] Record which page an agent read before signing (journey)
+- [ ] Track which bots respect robots.txt (add a `Disallow`ed trap page and log who reads it anyway)
+
+**v2 — become a reference**
+- [ ] Monthly "State of the machine web, from Nepal" write-up with charts
+- [ ] Open-source the Worker as a drop-in kit so other sites can run their own guestbook, with an optional shared public leaderboard (network effect; every install links back here)
+- [ ] Short research write-up (blog post → arXiv/workshop paper) once there are a few months of data
+
+---
+
+## ★ AEO: getting found by AI answer engines (and people)
+
+AEO = Answer Engine Optimization: making ChatGPT, Claude, Perplexity, Gemini, Copilot etc. find, understand and **cite** the site. Here it's doubly useful: every AI visit is also data for the experiment.
+
+**The core idea:** you can't force AIs to visit. You can make the site **easy to read, uniquely worth citing, and fresh**. This site has one big advantage: it holds data nobody else has.
+
+### Already done in the code
+- [x] `robots.txt` allows every bot and points to the sitemap
+- [x] `llms.txt`: plain-language summary of the site, the invitation and data links, for AI readers
+- [x] JSON-LD structured data: `WebSite`, `Person`, and a `Dataset` (with CSV/JSON downloads and CC BY 4.0 licence) → eligible for Google Dataset Search
+- [x] Server-rendered text: the page's explanation, method and invitation are in the HTML, not only in JavaScript
+- [x] Open data with a clear licence and a "please credit" line → reasons to cite and link
+
+### Do after launch
+- [ ] **Cloudflare:** AI bots must not be blocked (see go-live checklist), or there is nothing to record and nothing gets cited
+- [ ] **Google Search Console** + **Bing Webmaster Tools**: verify the domain, submit `sitemap.xml`. Bing matters a lot: ChatGPT search and Copilot lean on Bing's index
+- [ ] **IndexNow** (Bing, Yandex…): ping on every new weekly report so it's crawled within minutes
+- [ ] Write pages that answer real questions in their first sentence, e.g. *"Which AI crawlers visit small websites?"*, *"Do AI agents follow instructions on web pages?"*, *"How often does GPTBot crawl?"*. Answer engines quote clear first sentences with numbers
+- [ ] Put **specific numbers and dates** in text ("In November 2026, 41% of AI visits came from OpenAI"): AI answers love citable facts
+- [ ] Keep it **fresh**: weekly reports + `lastmod` in the sitemap; stale pages get recrawled less
+
+### Get humans (and links) to it
+- [ ] Launch post with the first month's findings: Hacker News ("Show HN"), r/webdev, r/LocalLLaMA, LinkedIn, X. Lead with a surprising number, not "I made a site"
+- [ ] Tag AI safety / prompt-injection researchers and journalists who cover AI crawlers when there's a real finding
+- [ ] Nepali tech community: Facebook groups, local dev meetups, college clubs ("first live AI-crawler dataset from a .np site")
+- [ ] Add the site to your GitHub profile, LinkedIn, email signature
+- [ ] Every report ends with "Data: CC BY 4.0, cite as Machine Guestbook". Citations become backlinks, backlinks bring crawlers and readers
+
+### Don't
+- Don't hide text or keywords for bots only (cloaking): search engines penalise it, and it breaks the honesty the experiment depends on
+- Don't fake signatures or traffic: the data is the whole value
 
 ---
 
@@ -75,7 +168,7 @@ bob.ns.cloudflare.com
 
 ---
 
-## 3. MVP content (version 1)
+## 3. Parked: classic portfolio content (`_portfolio.astro`, maybe an /about page later)
 
 Keep v1 small. A one-page site that's live beats a big site that isn't.
 
@@ -175,3 +268,4 @@ Move items up into a "Doing" list when you start them.
 | 2026-12-09 | Astro project scaffolded; starter one-pager with placeholder content |
 | 2026-12-09 | Homepage switched to a coming-soon page; portfolio parked in `_portfolio.astro` |
 | 2026-12-09 | Deployed to Cloudflare (Worker); nameserver change submitted, awaiting .np approval |
+| 2026-12-09 | New concept: The Machine Guestbook. Worker + D1 + homepage + llms.txt built and tested locally |

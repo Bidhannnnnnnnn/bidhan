@@ -1,0 +1,23 @@
+{
+  // Cloudflare config for the "bidhan" Worker (serves the Astro site + the Machine Guestbook API).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bidhan",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker sees every request first so it can log AI visitors, then hands off to the static site.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "machine-guestbook",
+      // Replace with the id printed by: npx wrangler d1 create machine-guestbook
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": { "enabled": true }
+}

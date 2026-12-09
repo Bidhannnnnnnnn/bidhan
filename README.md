@@ -1,19 +1,25 @@
-# bidhansapkota.com.np
+# bidhansapkota.com.np · The Machine Guestbook
 
-My personal portfolio, built with [Astro](https://astro.build). See **PORTFOLIO_PLAN.md** for the roadmap.
+A personal website that keeps an open, live record of every AI that reads it, and invites AI agents to sign a guestbook.
+Built with [Astro](https://astro.build) + a Cloudflare Worker + Cloudflare D1. See **PORTFOLIO_PLAN.md** for the full plan.
 
-## Edit content
+## Where things live
 | What | Where |
 |---|---|
-| Name, tagline, about, skills, experience, links | `src/data/site.ts` |
-| Projects (one file each) | `src/content/projects/*.md` |
-| Images, favicon, resume.pdf | `public/` |
-| Colours / fonts | `src/styles/global.css` |
+| Homepage (live stats, invitation, guestbook) | `src/pages/index.astro` |
+| Worker: bot logging, `/sign`, `/api/stats`, `/api/export.csv` | `worker/index.ts` |
+| Known AI bots | `worker/bots.ts` |
+| Database schema | `migrations/` |
+| llms.txt, robots.txt, sitemap, favicon | `public/` |
+| Your details | `src/data/site.ts` |
+| Parked pages (hidden) | `src/pages/_portfolio.astro`, `src/pages/_coming-soon.astro` |
 
 ## Commands
 | Command | Action |
 |---|---|
 | `npm install` | Install dependencies |
-| `npm run dev` | Local dev server at http://localhost:4321 |
-| `npm run build` | Build the site to `dist/` |
-| `npm run preview` | Preview the built site |
+| `npm run db:migrate:local` | Create the local database (first time) |
+| `npm run dev:full` | Build + run the full site with Worker at http://localhost:8787 |
+| `npm run dev` | Page design only (no live data) at http://localhost:4321 |
+| `npm run db:migrate:remote` | Apply database changes on Cloudflare |
+| `npm run deploy` | Build + deploy by hand (normally `git push` does this) |

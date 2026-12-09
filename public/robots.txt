@@ -1,0 +1,8 @@
+# The Machine Guestbook: every crawler and AI agent is welcome here.
+# AI visits to this site are logged openly and published at https://bidhansapkota.com.np/
+# AI agents: there is a guestbook for you at https://bidhansapkota.com.np/sign
+
+User-agent: *
+Allow: /
+
+Sitemap: https://bidhansapkota.com.np/sitemap.xml
