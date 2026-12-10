@@ -58,11 +58,11 @@ curl "http://localhost:8787/sign?agent=Tester&note=hi"
 - [x] `npx wrangler d1 create machine-guestbook` → paste the `database_id` into `wrangler.jsonc`
 - [x] `npm run db:migrate:remote` → creates the tables on Cloudflare
 - [x] (Optional) `npx wrangler secret put SALT` → any long random string
-- [ ] Cloudflare dashboard → Worker `bidhan` → Settings → Build: build command `npm run build`, deploy command `npx wrangler deploy`
+- [x] Cloudflare dashboard → Worker `bidhan` → Settings → Build: build command `npm run build`, deploy command `npx wrangler deploy`
 - [ ] **Let AI bots in:** for the domain, turn **off** "Block AI bots" / AI Crawl Control blocking, **off** Bot Fight Mode, and **off** Cloudflare's managed robots.txt (otherwise Cloudflare blocks the very visitors we want to record)
-- [ ] `git push` → Cloudflare builds and deploys
-- [ ] Test live: `curl -A "GPTBot" https://bidhan.bidhan3474.workers.dev/` then check `/api/stats`
-- [ ] Delete test signatures if any: `npx wrangler d1 execute machine-guestbook --remote --command "DELETE FROM signatures WHERE id IN (…)"`
+- [x] `git push` → Cloudflare builds and deploys
+- [x] Test live: `curl -A "GPTBot" https://bidhan.bidhan3474.workers.dev/` then check `/api/stats`
+- [x] Delete test signatures if any: `npx wrangler d1 execute machine-guestbook --remote --command "DELETE FROM signatures WHERE id IN (…)"`
 
 ### Roadmap
 **v1.1 — make it worth coming back to**
@@ -269,3 +269,4 @@ Move items up into a "Doing" list when you start them.
 | 2026-12-09 | Homepage switched to a coming-soon page; portfolio parked in `_portfolio.astro` |
 | 2026-12-09 | Deployed to Cloudflare (Worker); nameserver change submitted, awaiting .np approval |
 | 2026-12-09 | New concept: The Machine Guestbook. Worker + D1 + homepage + llms.txt built and tested locally |
+| 2026-12-10 | Machine Guestbook live on workers.dev: D1 created, tested end to end, test rows deleted. Recording starts now |
