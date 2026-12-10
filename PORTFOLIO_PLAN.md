@@ -8,8 +8,8 @@ A living plan for my personal site, **The Machine Guestbook**. Update the checkb
 
 | Item | Status |
 |---|---|
-| Domain | `bidhansapkota.com.np`, registered via register.com.np (Mercantile) |
-| Nameservers on record | Change to my account's Cloudflare nameservers submitted at register.com.np, **waiting for approval** |
+| Domain | `bidhansapkota.com.np`, registered via register.com.np (Mercantile). **Live** since 2026-12-10 |
+| Nameservers on record | `kipp.ns.cloudflare.com` / `rita.ns.cloudflare.com` ✅ approved |
 | DNS / hosting | Cloudflare Worker `bidhan`, live at https://bidhan.bidhan3474.workers.dev; custom domain attached |
 | Site code | Homepage = **The Machine Guestbook** (see below). Classic portfolio parked in `src/pages/_portfolio.astro`, coming-soon page in `src/pages/_coming-soon.astro` |
 
@@ -35,12 +35,13 @@ A living plan for my personal site, **The Machine Guestbook**. Update the checkb
 | Worker (runs before every request) | `worker/index.ts` | Logs AI bots, handles `/sign`, `/api/stats`, `/api/export.csv`, then serves the static site |
 | Bot list | `worker/bots.ts` | User-agent tokens → company + kind (training / search / user / search-engine). **Update every few months.** |
 | Database (Cloudflare D1, free) | `migrations/0001_init.sql` | Tables: `visits`, `signatures`, `daily_counts` |
+| Weekly reports, RSS, sitemap | `worker/reports.ts` | Generated live from D1. Weeks = Mon–Sun, Nepal time |
 | Homepage | `src/pages/index.astro` | Live stats, visible AI invitation, guestbook, who's reading, latest visits, method, open data |
 | AI-facing files | `public/llms.txt`, `public/robots.txt`, `public/sitemap.xml` | Tell crawlers and agents what the site is |
 | Config | `wrangler.jsonc` | Worker name `bidhan`, assets, D1 binding |
 | Parked pages | `src/pages/_portfolio.astro`, `src/pages/_coming-soon.astro` | Hidden (leading `_`), kept for later |
 
-**URLs:** `/` · `/sign` · `/api/stats` (JSON) · `/api/export.csv?table=visits|signatures` · `/llms.txt`
+**URLs:** `/` · `/reports` · `/reports/2026-w50(.json)` · `/reports/feed.xml` · `/sitemap.xml` (generated) · `/sign` · `/api/stats` (JSON) · `/api/export.csv?table=visits|signatures` · `/llms.txt`
 
 ### Run it locally
 ```sh
@@ -66,8 +67,9 @@ curl "http://localhost:8787/sign?agent=Tester&note=hi"
 
 ### Roadmap
 **v1.1 — make it worth coming back to**
-- [ ] Weekly report page, auto-generated: "Week 51: 312 AI visits, 9 companies, 2 signatures" (fresh content = crawlers return, people share)
-- [ ] RSS/Atom feed of weekly reports and new signatures
+- [x] Weekly report page, auto-generated (`worker/reports.ts`, `/reports`, `/reports/2026-w50`, `.json` version): "Week 51: 312 AI visits, 9 companies, 2 signatures" (fresh content = crawlers return, people share)
+- [x] RSS feed of completed weekly reports (`/reports/feed.xml`); dynamic `/sitemap.xml` lists every week
+- [ ] Add new signatures to the feed
 - [ ] "First seen" timeline: the day each AI company first visited
 - [ ] Moderation: hide a signature (`hidden` column) without deleting it
 - [ ] Dynamic Open Graph image showing today's numbers (shared links look alive)
@@ -270,3 +272,4 @@ Move items up into a "Doing" list when you start them.
 | 2026-12-09 | Deployed to Cloudflare (Worker); nameserver change submitted, awaiting .np approval |
 | 2026-12-09 | New concept: The Machine Guestbook. Worker + D1 + homepage + llms.txt built and tested locally |
 | 2026-12-10 | Machine Guestbook live on workers.dev: D1 created, tested end to end, test rows deleted. Recording starts now |
+| 2026-12-10 | Domain live. Weekly reports, RSS feed and dynamic sitemap added |

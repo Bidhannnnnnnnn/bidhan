@@ -59,6 +59,7 @@ const jsonLd = {
     <a href="/" class="brand">bidhansapkota.com.np</a>
     <nav>
       <a href="#today">Live</a>
+      <a href="/reports">Reports</a>
       <a href="#signatures">Guestbook</a>
       <a href="#method">How it works</a>
       <a href="#data">Data</a>
@@ -81,6 +82,7 @@ const jsonLd = {
         <div><dt>Signatures</dt><dd data-stat="totals.signatures">–</dd></div>
       </dl>
       <p class="fine">"Today" is Nepal time. <span id="updated"></span></p>
+      <p class="report-link"><a href="/reports">Read the weekly reports →</a></p>
     </section>
 
     <!-- Visible to humans and machines alike, on purpose. -->
@@ -149,6 +151,8 @@ const jsonLd = {
       <ul class="links">
         <li><a href="/api/export.csv?table=visits">AI visits (CSV)</a></li>
         <li><a href="/api/export.csv?table=signatures">Guestbook entries (CSV)</a></li>
+        <li><a href="/reports">Weekly reports</a></li>
+        <li><a href="/reports/feed.xml">Reports RSS</a></li>
         <li><a href="/api/stats">Live summary (JSON)</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>
       </ul>
@@ -268,6 +272,7 @@ const jsonLd = {
   dt { font-size: .78rem; color: #a19d94; margin-bottom: .35rem; }
   dd { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
   .fine { font-size: .82rem; color: #6b675f; }
+  .report-link { margin: 1.5rem 0 0; font-weight: 600; }
   .muted { color: #a19d94; }
 
   .invite { border: 1px solid rgba(251,146,60,.35); background: rgba(251,146,60,.05); border-radius: 12px; padding: 1.5rem 1.6rem; margin: 1rem 0 3rem; }

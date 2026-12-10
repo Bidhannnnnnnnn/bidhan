@@ -3,6 +3,7 @@
 // Sees every request first: logs self-identified AI bots, handles /sign and the data API,
 // then serves the static Astro site from ./dist.
 import { classify } from './bots';
+import { handleReports } from './reports';
 
 interface Env {
   ASSETS: Fetcher;
@@ -49,6 +50,10 @@ export default {
       if (path === '/sign') return await handleSign(request, url, env, ua, bot?.bot ?? null, country, now);
       if (path === '/api/stats') return await handleStats(env, now);
       if (path === '/api/export.csv') return await handleExport(url, env);
+      if (path === '/sitemap.xml' || path === '/reports' || path.startsWith('/reports/')) {
+        const res = await handleReports(path, env.DB, now);
+        if (res) return res;
+      }
     } catch (err) {
       console.error(err);
       return json({ error: 'Something went wrong on our side.' }, 500);
