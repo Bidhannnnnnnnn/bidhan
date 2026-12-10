@@ -15,7 +15,7 @@
       "binding": "DB",
       "database_name": "machine-guestbook",
       // Replace with the id printed by: npx wrangler d1 create machine-guestbook
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "c5514264-01a8-44c3-88f9-bf43d91b6cbf",
       "migrations_dir": "migrations"
     }
   ],

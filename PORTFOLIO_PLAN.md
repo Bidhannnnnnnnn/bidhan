@@ -54,10 +54,10 @@ curl "http://localhost:8787/sign?agent=Tester&note=hi"
 
 ### Go-live checklist
 - [x] Build Worker, database schema, homepage, llms.txt, robots.txt (tested locally)
-- [ ] `npx wrangler login` (once, opens browser)
-- [ ] `npx wrangler d1 create machine-guestbook` → paste the `database_id` into `wrangler.jsonc`
-- [ ] `npm run db:migrate:remote` → creates the tables on Cloudflare
-- [ ] (Optional) `npx wrangler secret put SALT` → any long random string
+- [x] `npx wrangler login` (once, opens browser)
+- [x] `npx wrangler d1 create machine-guestbook` → paste the `database_id` into `wrangler.jsonc`
+- [x] `npm run db:migrate:remote` → creates the tables on Cloudflare
+- [x] (Optional) `npx wrangler secret put SALT` → any long random string
 - [ ] Cloudflare dashboard → Worker `bidhan` → Settings → Build: build command `npm run build`, deploy command `npx wrangler deploy`
 - [ ] **Let AI bots in:** for the domain, turn **off** "Block AI bots" / AI Crawl Control blocking, **off** Bot Fight Mode, and **off** Cloudflare's managed robots.txt (otherwise Cloudflare blocks the very visitors we want to record)
 - [ ] `git push` → Cloudflare builds and deploys
